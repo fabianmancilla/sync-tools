@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/feature-map.schema.json",
+  "features": {
+    "scraper-core": {
+      "name": "Core del Scraper",
+      "keywords": ["scraper", "scraping", "crawler", "core"],
+      "paths": ["src/scraper/", "lib/scraper/"],
+      "tasks": ["T-501"],
+      "monday_item_id": null
+    },
+    "automation": {
+      "name": "Automatización y Orquestación",
+      "keywords": ["automation", "schedule", "cron", "orchestration"],
+      "paths": ["src/automation/", "src/orchestrator/"],
+      "tasks": ["T-601"],
+      "monday_item_id": null
+    },
+    "data-pipeline": {
+      "name": "Pipeline de Datos",
+      "keywords": ["pipeline", "etl", "data", "transform"],
+      "paths": ["src/pipeline/", "src/transformers/"],
+      "tasks": ["T-701"],
+      "monday_item_id": null
+    }
+  }
+}

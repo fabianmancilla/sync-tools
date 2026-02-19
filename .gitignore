@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-electron/
+bundle-report.html
+
+# Environment variables
+.env
+.env.local
+
+# Sync state (contiene checkpoints y datos temporales)
+.sync-state/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo

@@ -1,0 +1,23 @@
+{
+  "$schema": "../schemas/repos-config.schema.json",
+  "repos": {
+    "kartera-sistema": {
+      "path": "/Users/fabian/Dev/kartera-sistema",
+      "monday_board_id": "BOARD_ID_AQUI",
+      "feature_map": "config/feature-maps/kartera-sistema.json",
+      "branches": ["main", "develop"],
+      "checkpoint_file": ".sync-state/kartera-sistema/checkpoint.json",
+      "enabled": false,
+      "description": "Backend y frontend del sistema Kartera"
+    },
+    "kartera-scraping": {
+      "path": "/Users/fabian/Dev/kartera-scraping",
+      "monday_board_id": "BOARD_ID_AQUI",
+      "feature_map": "config/feature-maps/kartera-scraping.json",
+      "branches": ["main"],
+      "checkpoint_file": ".sync-state/kartera-scraping/checkpoint.json",
+      "enabled": false,
+      "description": "Web scraping y automatización"
+    }
+  }
+}

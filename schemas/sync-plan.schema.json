@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SyncPlan",
+  "description": "Output del Decisor - Plan de sincronización con Monday",
+  "type": "object",
+  "required": ["should_sync", "reason", "actions", "manual_review", "generated_at"],
+  "properties": {
+    "should_sync": {
+      "type": "boolean",
+      "description": "Indica si se debe sincronizar"
+    },
+    "reason": {
+      "type": "string",
+      "description": "Justificación de la decisión"
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "target"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["update_task", "create_update", "change_status", "create_item"]
+          },
+          "target": {
+            "type": "string",
+            "description": "Identificador del target (ej: monday:T-101)"
+          },
+          "field": {
+            "type": "string",
+            "description": "Campo a actualizar (para update_task)"
+          },
+          "value": {
+            "description": "Nuevo valor"
+          },
+          "message": {
+            "type": "string",
+            "description": "Mensaje a crear (para create_update)"
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Nivel de confianza de la acción (0.0 - 1.0)"
+          }
+        }
+      }
+    },
+    "manual_review": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["item", "suggestion"],
+        "properties": {
+          "item": {
+            "type": "string"
+          },
+          "suggestion": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "outDir": "./dist",
+    "rootDir": "./",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true,
+    "jsx": "react-jsx",
+    "types": ["node"],
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["electron/renderer/*"],
+      "@shared/*": ["shared/*"],
+      "@components/*": ["electron/renderer/components/*"],
+      "@pages/*": ["electron/renderer/pages/*"],
+      "@hooks/*": ["electron/renderer/hooks/*"],
+      "@store/*": ["electron/renderer/store/*"],
+      "@lib/*": ["electron/renderer/lib/*"]
+    }
+  },
+  "include": ["scripts/**/*", "schemas/**/*", "config/**/*", "electron/**/*", "shared/**/*"],
+  "exclude": ["node_modules", "dist", "dist-electron", ".sync-state", "release"]
+}

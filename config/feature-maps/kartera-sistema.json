@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schemas/feature-map.schema.json",
+  "features": {
+    "auth": {
+      "name": "Autenticación de Usuarios",
+      "keywords": ["auth", "login", "logout", "session", "authentication", "signup", "register"],
+      "paths": ["src/auth/", "src/app/auth/", "api/auth/", "src/services/auth"],
+      "tasks": ["T-101", "T-102"],
+      "monday_item_id": null
+    },
+    "dashboard": {
+      "name": "Dashboard Principal",
+      "keywords": ["dashboard", "metrics", "overview", "home"],
+      "paths": ["src/app/dashboard/", "src/components/dashboard/"],
+      "tasks": ["T-201"],
+      "monday_item_id": null
+    },
+    "metas": {
+      "name": "Sistema de Metas",
+      "keywords": ["goals", "metas", "objetivos", "dream"],
+      "paths": [
+        "src/app/metas/",
+        "src/components/metas/",
+        "src/services/goals",
+        "src/hooks/use-user-goals"
+      ],
+      "tasks": ["T-301"],
+      "monday_item_id": null
+    },
+    "ingresos": {
+      "name": "Gestión de Ingresos",
+      "keywords": ["ingresos", "income", "revenue"],
+      "paths": ["src/app/ingresos/", "src/services/income"],
+      "tasks": ["T-401"],
+      "monday_item_id": null
+    }
+  }
+}

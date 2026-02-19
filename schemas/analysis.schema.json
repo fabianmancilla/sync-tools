@@ -1,0 +1,101 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Analysis",
+  "description": "Output del Intérprete - Mapeo de cambios a features y tareas",
+  "type": "object",
+  "required": ["repo", "analysis_date", "features_affected", "unmatched_changes"],
+  "properties": {
+    "repo": {
+      "type": "string",
+      "description": "Nombre del repositorio"
+    },
+    "analysis_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "features_affected": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["feature_id", "feature_name", "status", "progress_delta", "evidence"],
+        "properties": {
+          "feature_id": {
+            "type": "string"
+          },
+          "feature_name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["not_started", "in_progress", "completed", "blocked"]
+          },
+          "progress_delta": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Incremento estimado de progreso (0.0 - 1.0)"
+          },
+          "evidence": {
+            "type": "object",
+            "required": ["commits", "files_changed", "key_commits"],
+            "properties": {
+              "commits": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "files_changed": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "key_commits": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["task_id", "estimated_completion"],
+              "properties": {
+                "task_id": {
+                  "type": "string"
+                },
+                "estimated_completion": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "last_activity": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "unmatched_changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["commit", "reason"],
+        "properties": {
+          "commit": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "suggestion": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

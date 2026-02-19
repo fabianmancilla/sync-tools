@@ -1,0 +1,19 @@
+{
+  "rules": {
+    "min_impact_score": 5,
+    "min_features_affected": 1,
+    "min_progress_delta": 0.1,
+    "min_commits": 3,
+    "force_sync_on_keywords": ["release", "milestone", "deploy", "launch"]
+  },
+  "confidence_thresholds": {
+    "high": 0.85,
+    "medium": 0.6,
+    "low": 0.4
+  },
+  "auto_apply": {
+    "enabled": false,
+    "only_high_confidence": true,
+    "require_manual_review_for": ["create_item", "change_status"]
+  }
+}

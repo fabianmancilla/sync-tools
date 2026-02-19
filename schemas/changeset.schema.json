@@ -1,0 +1,78 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Changeset",
+  "description": "Output del Detector - Cambios detectados en repositorio",
+  "type": "object",
+  "required": ["repo_path", "has_changes", "summary", "changesets", "generated_at"],
+  "properties": {
+    "repo_path": {
+      "type": "string",
+      "description": "Path absoluto del repositorio analizado"
+    },
+    "has_changes": {
+      "type": "boolean",
+      "description": "Indica si hay cambios significativos"
+    },
+    "summary": {
+      "type": "object",
+      "required": ["commits_count", "files_changed", "additions", "deletions"],
+      "properties": {
+        "commits_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "files_changed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "additions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "deletions": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "changesets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["commit", "date", "message", "files", "impact_score"],
+        "properties": {
+          "commit": {
+            "type": "string",
+            "description": "Hash del commit"
+          },
+          "date": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "message": {
+            "type": "string"
+          },
+          "author": {
+            "type": "string"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "impact_score": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Score de impacto basado en líneas y archivos críticos"
+          }
+        }
+      }
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "filters": {
+    "include_paths": ["src/", "api/", "lib/", "app/"],
+    "exclude_patterns": [
+      "*.md",
+      "docs/",
+      "*.test.ts",
+      "*.test.js",
+      "*.spec.ts",
+      "*.spec.js",
+      "package-lock.json",
+      "yarn.lock"
+    ],
+    "min_impact_threshold": 3
+  },
+  "impact_scoring": {
+    "critical_paths": {
+      "src/services/": 10,
+      "src/api/": 9,
+      "api/": 9,
+      "src/lib/": 8,
+      "src/components/": 6,
+      "src/hooks/": 6,
+      "src/utils/": 5
+    },
+    "weights": {
+      "lines_changed": 0.4,
+      "files_count": 0.3,
+      "critical_path_multiplier": 0.3
+    }
+  },
+  "commit_parsing": {
+    "conventional_commits": true,
+    "extract_feature_from": ["type", "scope", "body"]
+  }
+}

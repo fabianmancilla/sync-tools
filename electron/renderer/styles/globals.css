@@ -1,0 +1,410 @@
+@import '@fontsource-variable/inter';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+
+  /* Global Icon Style - Modern Thin Stroke */
+  .lucide {
+    stroke-width: 1.5px;
+  }
+
+  /* Dark mode (default) — Zinc surfaces + Emerald primary */
+  :root {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+
+    /* Modern Emerald/Teal Primary - Fresh & Friendly */
+    --primary: 158 82% 51%;
+    --primary-foreground: 161 94% 15%;
+    --primary-end: 170 80% 50%;
+
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 158 82% 51%;
+    --radius: 0.75rem;
+
+    --status-success: 142 71% 45%;
+    --status-warning: 48 96% 51%;
+    --status-info: 217 91% 60%;
+    --status-error: 0 72% 51%;
+    --status-pending: 38 92% 50%;
+
+    --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+    --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.5), 0 1px 2px -1px rgba(0, 0, 0, 0.5);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -2px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.5);
+    --shadow-glow: 0 0 24px rgba(16, 185, 129, 0.25), 0 0 8px rgba(16, 185, 129, 0.15);
+    --shadow-glow-sm: 0 0 12px rgba(16, 185, 129, 0.15), 0 0 4px rgba(16, 185, 129, 0.1);
+  }
+
+  /* Light mode — Zinc surfaces + Emerald primary */
+  .light {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+
+    /* Deep Emerald Primary */
+    --primary: 161 90% 28%;
+    --primary-foreground: 0 0% 100%;
+    --primary-end: 170 90% 30%;
+
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 161 90% 28%;
+
+    --status-success: 142 76% 36%;
+    --status-warning: 38 92% 50%;
+    --status-info: 221 83% 53%;
+    --status-error: 0 84% 60%;
+    --status-pending: 48 96% 53%;
+
+    --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+    --shadow-glow: 0 0 24px rgba(16, 185, 129, 0.15), 0 0 8px rgba(16, 185, 129, 0.1);
+    --shadow-glow-sm: 0 0 12px rgba(16, 185, 129, 0.1), 0 0 4px rgba(16, 185, 129, 0.05);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings:
+      'rlig' 1,
+      'calt' 1;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/40;
+  }
+}
+
+/* Typography scale: page-title, section-title, body (default), caption, micro */
+@layer components {
+  .text-micro {
+    font-size: 11px;
+    line-height: 1.25;
+  }
+}
+
+/* Focus ring utility — visible in both themes */
+@layer utilities {
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background;
+  }
+}
+
+/* Stagger-fade utility for list items */
+@layer utilities {
+  .stagger-fade-in>* {
+    animation: fade-up 200ms ease-out both;
+  }
+
+  .stagger-fade-in>*:nth-child(1) {
+    animation-delay: 0ms;
+  }
+
+  .stagger-fade-in>*:nth-child(2) {
+    animation-delay: 30ms;
+  }
+
+  .stagger-fade-in>*:nth-child(3) {
+    animation-delay: 60ms;
+  }
+
+  .stagger-fade-in>*:nth-child(4) {
+    animation-delay: 90ms;
+  }
+
+  .stagger-fade-in>*:nth-child(5) {
+    animation-delay: 120ms;
+  }
+
+  .stagger-fade-in>*:nth-child(n + 6) {
+    animation-delay: 150ms;
+  }
+}
+
+/* Animation keyframes */
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(120px) rotate(720deg) scale(0.3);
+  }
+}
+
+@layer utilities {
+  .animate-slide-in {
+    animation: slide-in 200ms ease-out both;
+  }
+
+  .animate-fade-up {
+    animation: fade-up 200ms ease-out both;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 150ms ease-out both;
+  }
+}
+
+/* Shadow elevation is now handled via --shadow-* tokens */
+
+/* Drag region for window */
+.drag-region {
+  -webkit-app-region: drag;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Copilot markdown prose styles */
+.copilot-prose {
+  @apply text-sm leading-relaxed;
+}
+
+.copilot-prose p {
+  @apply mb-2 last:mb-0;
+}
+
+.copilot-prose h1,
+.copilot-prose h2,
+.copilot-prose h3 {
+  @apply font-semibold mt-3 mb-1;
+}
+
+.copilot-prose h1 {
+  @apply text-base;
+}
+
+.copilot-prose h2 {
+  @apply text-sm;
+}
+
+.copilot-prose h3 {
+  @apply text-sm;
+}
+
+.copilot-prose ul,
+.copilot-prose ol {
+  @apply pl-4 mb-2 space-y-0.5;
+}
+
+.copilot-prose ul {
+  @apply list-disc;
+}
+
+.copilot-prose ol {
+  @apply list-decimal;
+}
+
+.copilot-prose li {
+  @apply text-sm;
+}
+
+.copilot-prose code {
+  @apply bg-muted px-1 py-0.5 rounded text-xs font-mono;
+}
+
+.copilot-prose pre {
+  @apply bg-muted rounded-md p-2 mb-2 overflow-x-auto;
+}
+
+.copilot-prose pre code {
+  @apply bg-transparent p-0;
+}
+
+.copilot-prose strong {
+  @apply font-semibold;
+}
+
+.copilot-prose table {
+  @apply w-full text-xs border-collapse mb-2;
+}
+
+.copilot-prose th {
+  @apply border-b border-border px-2 py-1 text-left font-medium;
+}
+
+.copilot-prose td {
+  @apply border-b border-border/50 px-2 py-1;
+}
+
+.copilot-prose blockquote {
+  @apply border-l-2 border-primary/30 pl-3 italic text-muted-foreground mb-2;
+}
+
+.copilot-prose a {
+  @apply text-primary underline underline-offset-2;
+}
+
+/* Comment markdown prose styles (compact subset of copilot-prose) */
+.comment-prose {
+  @apply text-sm leading-relaxed;
+}
+
+.comment-prose p {
+  @apply mb-1 last:mb-0;
+}
+
+.comment-prose ul,
+.comment-prose ol {
+  @apply pl-4 mb-1 space-y-0.5;
+}
+
+.comment-prose ul {
+  @apply list-disc;
+}
+
+.comment-prose ol {
+  @apply list-decimal;
+}
+
+.comment-prose li {
+  @apply text-sm;
+}
+
+.comment-prose code {
+  @apply bg-muted px-1 py-0.5 rounded text-xs font-mono;
+}
+
+.comment-prose pre {
+  @apply bg-muted rounded-md p-2 mb-1 overflow-x-auto;
+}
+
+.comment-prose pre code {
+  @apply bg-transparent p-0;
+}
+
+.comment-prose strong {
+  @apply font-semibold;
+}
+
+/* Mermaid diagram container */
+.mermaid-container {
+  @apply rounded-md overflow-x-auto my-2;
+}
+
+.mermaid-container svg {
+  @apply max-w-full h-auto;
+  min-height: 40px;
+}
+
+.mermaid-error {
+  @apply my-2;
+}
+
+/* Accessibility: respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Glassy effect utility */
+.glassy {
+  @apply bg-background/60 backdrop-blur-md;
+}
+
+/* Chat bubble shapes */
+.bubble-user {
+  @apply rounded-[1.25rem] rounded-tr-[0.25rem];
+}
+
+.bubble-bot {
+  @apply rounded-[1.25rem] rounded-tl-[0.25rem];
+}
+
+/* Force Refresh: 2026-02-15 v4 */
